@@ -4,7 +4,7 @@
   <img src="assets/psymem-logo.png" alt="PsyMem logo: an eye arc above a rising sun and horizon" width="120" />
 </p>
 
-PsyMem is a private Codex and Claude Code plugin for user-directed mood and symptom notes. Use it for check-ins, insights across recorded days, assessment preparation, general psychology questions, and private reports.
+PsyMem is a private Codex and Claude Code plugin for mood and symptom notes. Use it for configurable conversation capture, explicit check-ins, insights across recorded days, assessment preparation, general psychology questions, and private reports.
 
 It does not diagnose, screen, predict, or rule out a condition. A doctor or mental health professional completes formal assessment.
 
@@ -51,6 +51,17 @@ The plugin manifest requests that an installed plugin start enabled. The marketp
 
 Users can disable the plugin through the host's normal plugin controls.
 
+## Capture behavior
+
+PsyMem has two independent settings:
+
+- `captureMode`: `conversation` (default) considers the current user message for clear first-person mood, symptom, sleep, energy, or daily-impact reports; `on-request` captures only when the user explicitly starts a check-in.
+- `saveMode`: `automatic` (default) saves clear user-reported details without a second confirmation; `confirm` previews the proposed entry and waits for the user's approval.
+
+In Codex, the bundled UserPromptSubmit hook reads PsyMem settings only and adds general capture instructions to the current model turn. It does not read or store prompts or transcripts. The model saves only direct self-reports from the current user message, without interpreting tone or inferring a condition. Plugin hooks remain inactive until the user reviews and trusts them in Codex.
+
+Conversation capture is currently supported in Codex. Claude Code continues to use explicit check-ins. The local settings and journal are shared, but capture behavior is host-specific.
+
 ## QMD setup
 
 QMD is not bundled. It requires Node.js 22 or newer. Install QMD yourself if needed:
@@ -70,7 +81,7 @@ qmd --index psymem embed
 
 The plugin does not run these commands without showing the path and getting your confirmation. These commands use the dedicated index rather than updating other QMD collections. If semantic search fails, it uses lexical QMD search.
 
-After a confirmed check-in, the plugin refreshes and embeds this index by default. You can turn either setting off. Before index-wide maintenance, the plugin checks that the dedicated index contains only the PsyMem journal collection and that its configured path matches the confirmed journal folder. If a refresh fails or the configured path differs, the saved note stays in place and the plugin tells you that search may be stale.
+After a saved journal entry, the plugin refreshes and embeds this index by default. You can turn either setting off. Before index-wide maintenance, the plugin checks that the dedicated index contains only the PsyMem journal collection and that its configured path matches the configured journal folder. If a refresh fails or the configured path differs, the saved note stays in place and the plugin tells you that search may be stale.
 
 QMD embedding uses local model files and may need to download them on first use. The setup command shows this before embedding; you can use lexical search without embeddings.
 
@@ -86,17 +97,17 @@ By default, the vault is a `vault/` subfolder beside `settings.json`. QMD indexe
 
 If you previously set up the former Mood Observer build, PsyMem leaves its old settings, journal files, and QMD index untouched. Setup can show the prior vault path and reuse it after you confirm. The PsyMem settings file and `psymem` QMD index are separate.
 
-The journal and private reports use the local vault path saved in settings. You can change the path from the settings action. Open, edit, or delete Markdown files under the vault's `journal/` and `reports/` folders with your usual editor or file manager. Entries and reports are only written after you review and confirm them. Automatic capture and sharing are off.
+The journal and private reports use the local vault path saved in settings. You can change the path from the settings action. Open, edit, or delete Markdown files under the vault's `journal/` and `reports/` folders with your usual editor or file manager. Conversation capture and automatic saving are configurable; sharing remains off.
 
 If you choose a folder that your operating system syncs to a cloud service, that service may sync its files. The plugin itself does not send or share them.
 
 QMD search runs locally, but retrieved note text enters the current Codex or Claude conversation context and may be processed under that host's privacy settings. Local search does not mean the whole workflow stays on-device.
 
-## V1 behavior
+## Behavior
 
 - Insights describe recorded patterns, dates, coverage, gaps, and uncertainty.
 - Assessment organizes recorded information and questions for a professional; it cannot diagnose.
 - Consult answers general psychology questions from the linked reference pack and can explain text from formal assessment results without replacing the clinician's interpretation.
-- Report creates a private Markdown file for your own review. V1 has no sharing or export feature.
+- Report creates a private Markdown file for your own review. Sharing and export are unavailable.
 
 The reference notes are short paraphrases of the [NIMH depression guide](https://www.nimh.nih.gov/health/publications/depression) and the [CCI mood and symptom monitoring guide](https://www.cci.health.wa.gov.au/-/media/CCI/Mental-Health-Professionals/Bipolar-Disorder/Bipolar-Information-Sheets/Bipolar-Information-Sheet---06---Mood-and-Symptom-Monitoring.pdf). Their examples are not used as diagnostic checklists.

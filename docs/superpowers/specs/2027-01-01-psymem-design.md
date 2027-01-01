@@ -4,6 +4,8 @@
 **Status:** Implemented in V1  
 **Scope:** Shared skill core packaged for Codex and Claude Code
 
+> Capture and save behavior in this V1 baseline was superseded by [the configurable capture modes design](2027-01-01-psymem-capture-modes-v2.md). Use the v2 design and current skill/settings references for capture behavior.
+
 ## Intent
 
 Build a small, user-directed plugin that helps one person keep consistent daily mood and symptom notes, find relevant earlier notes with QMD, and reflect carefully on what they have recorded. V1 is for private introspection.

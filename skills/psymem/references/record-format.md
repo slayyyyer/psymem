@@ -34,6 +34,8 @@ Fields are optional. Omit an unreported field. An absent field means unknown or 
 
 Preserve the user's own descriptions in the body. Do not add symptoms, triggers, explanations, or diagnoses inferred by the model. Let the user skip, rename, or add fields.
 
+When `captureMode` is `conversation`, the model may use only clear first-person self-reports from the current user message. Put the user's direct wording in a dated `Conversation note` section. Do not create numeric ratings or structured symptom fields unless the user explicitly supplies them. Use the user's explicit event date when clear; otherwise use the current local date. Do not append duplicate wording to the same day's file.
+
 ## Settings file
 
 Keep shared settings outside the plugin checkout so Codex and Claude Code can use the same values. Use the platform-local user-data location:
@@ -56,13 +58,13 @@ Default settings:
 
 ~~~json
 {
-  "version": 1,
+  "version": 2,
   "reviewMode": "on-request",
   "conversationContext": "explicit-request-only",
   "refreshIndexAfterSave": true,
   "semanticSearch": "enabled",
-  "automaticCapture": false,
-  "confirmBeforeSave": true,
+  "captureMode": "conversation",
+  "saveMode": "automatic",
   "sharing": false,
   "vaultPath": "platform-local PsyMem/vault directory",
   "moodScale": {
@@ -76,7 +78,11 @@ Default settings:
 }
 ~~~
 
-The user may change the vault path, personal scales, and semanticSearch between enabled and lexical. The plugin must reject settings that enable background capture, disable save confirmation, or enable sharing in V1.
+The user may change the vault path, personal scales, semanticSearch between enabled and lexical, `captureMode` between `conversation` and `on-request`, and `saveMode` between `automatic` and `confirm`. New settings default to conversation capture and automatic saving. Sharing remains off.
+
+For a version 1 settings file, migrate `automaticCapture: true` to `captureMode: conversation` and `automaticCapture: false` to `captureMode: on-request`. Migrate `confirmBeforeSave: false` to `saveMode: automatic` and `confirmBeforeSave: true` to `saveMode: confirm`. Remove the legacy keys after migration. A user's explicit settings choice takes precedence over defaults.
+
+The Codex UserPromptSubmit hook reads PsyMem settings only and adds generic instructions to the current turn. It does not read or store the incoming prompt or transcript. Conversation capture is available in Codex; Claude Code continues to use on-request check-ins until its hook is configured. `saveMode` applies to journal entries only; reports and settings changes always require explicit confirmation.
 
 ## Reports
 

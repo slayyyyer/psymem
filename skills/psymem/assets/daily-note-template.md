@@ -26,3 +26,7 @@ What was happening around the same time? Include only what feels useful.
 ## What helped or mattered
 
 ## A question I want to revisit
+
+## Conversation note
+
+Use this optional section for direct user wording captured in conversation mode. Leave it out when there is nothing to record.

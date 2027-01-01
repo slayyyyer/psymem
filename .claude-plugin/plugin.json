@@ -1,6 +1,6 @@
 {
   "name": "psymem",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Private, user-directed mood and symptom reflection with local QMD search.",
   "author": {
     "name": "PsyMem"

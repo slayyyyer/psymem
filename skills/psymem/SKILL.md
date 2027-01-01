@@ -11,42 +11,43 @@ Support private introspection from information the user chooses to record. Follo
 
 - Do not diagnose, screen, predict, confirm, rank, or rule out a mental health condition.
 - Do not recommend, start, stop, or change treatment or medication.
-- Do not infer symptoms from casual conversation, writing style, files, calendar events, or other apps.
-- Never capture or monitor in the background. A check-in or review starts only when the user asks.
-- Never save an entry, settings change, or report without first showing the exact proposed content and receiving confirmation.
-- Keep V1 journal and report files local. Do not publish, send, or share them.
+- Capture only from the current user message when `captureMode` is `conversation`; never inspect prior turns, transcripts, files, calendar events, or other apps for capture.
+- Capture only a clear first-person report the user directly states about their own mood, symptoms, energy, sleep, daily impact, or relevant context. Do not infer from tone, casual wording, questions, hypotheticals, quotations, or reports about another person.
+- Save according to `saveMode`: `automatic` writes direct user-reported details without a separate confirmation; `confirm` previews the exact entry and waits for confirmation.
+- Reports and settings changes always require an exact preview and explicit confirmation, regardless of `saveMode`.
+- Keep journal and report files local. Do not publish, send, or share them.
 - Describe patterns as observations from the recorded entries, not causes or clinical findings.
 - Missing data are unknown. Never treat a blank field as zero or as an absence of symptoms.
 - If the user reports immediate danger or intent to harm themselves or another person, pause ordinary analysis and respond to the immediate concern with supportive language and encouragement to reach a trusted person and local emergency or crisis support.
 
-Before acting, read:
+Before handling journal files, read:
 
 - references/record-format.md for note and settings structure.
 - references/safety-privacy.md for privacy and urgent-safety handling.
-- references/psychology-basics.md for source-backed general information.
 
 ## Actions
 
 ### Setup
 
 1. Explain that QMD searches locally, while retrieved note text enters the current Codex or Claude conversation context and may be processed under that host's privacy settings. If the user picks a cloud-synced folder, their operating system may sync those files.
-2. Check whether the QMD CLI is available. If it is missing, tell the user it is an external prerequisite and provide the install instructions in the project README. Do not install it automatically.
-3. If settings from the former Mood Observer name are present and PsyMem settings are not, inspect the legacy settings read-only. Show its vault path and ask whether to reuse it. Leave the old settings, journal files, and mood-observer QMD index untouched.
-4. Use the dedicated named index psymem. If that named index already exists, inspect its collections and pause if anything unexpected is present. If the psymem-journal collection exists, inspect its configured path and require it to match the journal folder shown to the user. Never use or update the user's default QMD index.
-5. Show the platform-local settings folder, default vault folder, and exact `vault/journal/` folder that would be indexed. Let the user change the vault location.
-6. Preview the settings file and QMD collection setup. Explain that index refresh after each confirmed check-in is on by default and that semantic embedding may download local model files. Offer lexical-only search; ask the user to confirm before creating the folder, writing settings, or changing the named index.
-7. Index only the journal folder. Never add the home directory, project tree, or other collections.
-8. If the user declines QMD setup, continue with direct Markdown file reads when available and explain that semantic search is unavailable.
+2. Explain that Codex conversation capture is controlled by `captureMode` and `saveMode`. The UserPromptSubmit hook reads settings only and adds capture instructions; it does not read or store the prompt. Codex may load a plugin hook only after the user reviews and trusts its definition. Claude Code remains on-request until a Claude hook is configured.
+3. Check whether the QMD CLI is available. If it is missing, tell the user it is an external prerequisite and provide the install instructions in the project README. Do not install it automatically.
+4. If settings from the former Mood Observer name are present and PsyMem settings are not, inspect the legacy settings read-only. Show its vault path and ask whether to reuse it. Leave the old settings, journal files, and mood-observer QMD index untouched.
+5. Use the dedicated named index psymem. If that named index already exists, inspect its collections and pause if anything unexpected is present. If the psymem-journal collection exists, inspect its configured path and require it to match the journal folder shown to the user. Never use or update the user's default QMD index.
+6. Show the platform-local settings folder, default vault folder, and exact `vault/journal/` folder that would be indexed. Let the user change the vault location.
+7. Preview settings, capture/save modes, hook behavior, and QMD collection setup. Explain that index refresh after each saved journal entry is on by default and semantic embedding may download local model files. Offer lexical-only search; ask the user to confirm before creating folders, writing settings, or changing the named index.
+8. Index only the journal folder. Never add the home directory, project tree, or other collections.
+9. If the user declines QMD setup, continue with direct Markdown file reads when available and explain that semantic search is unavailable.
 
 ### Check-in
 
-Start only when the user asks for a check-in or clearly provides content for a journal entry. Ask brief questions only for fields that matter to the user's stated goal. Every field is optional.
+Start when the user asks for a check-in, or when the configured Codex conversation capture mode is active and the current user message contains a clear first-person self-report. In conversation mode, do not ask follow-up questions just to fill optional fields.
 
-1. Collect the user's own mood and symptom descriptions. Do not fill blank fields from chat history.
+1. Use only the user's own directly stated details from the current message. Do not fill blank fields from prior conversation, assistant text, files, or inference.
 2. Use the user's configured rating scales and explain that ratings are personal observations, not clinical measures.
-3. Show the full proposed Markdown entry, including its date and path.
-4. Save only after the user confirms. If they decline, leave the journal unchanged.
-5. If refreshIndexAfterSave is on, check that the dedicated index contains only psymem-journal and that its configured path still matches the confirmed journal folder, then run the named-index update command. Run embed only when semanticSearch is enabled. If QMD fails, keep the saved note and explain that search may be stale. If another collection is present or the path differs, do not run index-wide maintenance.
+3. Omit unreported fields. Preserve the user's own wording; do not add diagnoses, symptoms, causes, or scores.
+4. If `saveMode` is `confirm`, show the full proposed Markdown entry, including its date and path, then save only after confirmation. If `saveMode` is `automatic`, save the direct report without a second confirmation and briefly tell the user it was added. Automatic capture must not fill ratings, durations, or symptom labels the user did not provide.
+5. If `refreshIndexAfterSave` is on, check that the dedicated index contains only psymem-journal and that its configured path still matches the journal folder, then run the named-index update command. Run embed only when semanticSearch is enabled. If QMD fails, keep the saved note and explain that search may be stale. If another collection is present or the path differs, do not run index-wide maintenance.
 
 ### Insights
 
@@ -68,7 +69,7 @@ This action organizes observations to help the user decide what they may want to
 
 ### Consult
 
-Answer general psychology and self-reflection questions from the reference pack. Cite the local reference title and its linked source. Separate general information from the user's own notes.
+Use references/consult-method.md and references/consult-topics.md. Read only the topic notes that directly match the question. Apply the source-selection, privacy, citation, and uncertainty rules in the consult method. Keep general information separate from anything the user has recorded.
 
 If the user provides formal assessment results, explain terms and summarize what the supplied document says. Attribute findings to the named clinician or document. Do not reinterpret a score, contradict a clinician, or add a diagnosis or treatment recommendation.
 
@@ -83,11 +84,11 @@ If the user provides formal assessment results, explain terms and summarize what
 
 ### Settings
 
-Show the effective settings and explain them plainly. Allowed settings include the vault path, whether to refresh the dedicated QMD index after a confirmed check-in, whether to use semantic search or lexical-only search, optional tracking fields, and personal rating scale labels and ranges. Review mode may be set to on-request or off; conversation history may be included only after the user explicitly asks.
+Show the effective settings and explain them plainly. `captureMode` may be `conversation` or `on-request`; `saveMode` may be `automatic` or `confirm` for journal entries. Also allow the vault path, whether to refresh the dedicated QMD index after a save, semantic or lexical-only search, optional tracking fields, personal rating scales, review mode, and conversation-history use after explicit request.
 
 If PsyMem settings do not exist but legacy Mood Observer settings do, offer to reuse their values after showing the old vault path. Copy settings only after confirmation; do not move or delete the old settings or journal.
 
-Automatic capture must remain off, save confirmation must remain on, and sharing must remain off in V1. Do not accept a setting that weakens these boundaries. Preview any change to settings and save only after the user confirms.
+The default is `captureMode: conversation` and `saveMode: automatic`; sharing remains off. The conversation hook supplies instructions only, while capture is limited to clear direct self-reports in the current user message. Preview settings changes and save them only after the user confirms.
 
 ## QMD search
 
