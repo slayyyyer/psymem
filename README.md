@@ -1,5 +1,9 @@
 # Mood Observer
 
+<p align="center">
+  <img src="assets/mood-observer-logo.png" alt="Mood Observer logo: an eye arc above a rising sun and horizon" width="120" />
+</p>
+
 Mood Observer is a private Codex and Claude Code plugin for user-directed mood and symptom notes. Use it for check-ins, insights across recorded days, assessment preparation, general psychology questions, and private reports.
 
 It does not diagnose, screen, predict, or rule out a condition. A doctor or mental health professional completes formal assessment.
