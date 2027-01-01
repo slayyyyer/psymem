@@ -1,17 +1,17 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "mood-observer",
+  "name": "psymem",
   "version": "0.1.0",
   "description": "Private, user-directed mood and symptom reflection with local QMD search.",
   "author": {
-    "name": "Mood Observer project"
+    "name": "PsyMem project"
   },
   "keywords": ["mood", "self-reflection", "psychology", "qmd"],
   "extensions": {
     "com.openai": {
-      "onboardingSkill": "./skills/mood-observer/SKILL.md",
+      "onboardingSkill": "./skills/psymem/SKILL.md",
       "interface": {
-        "displayName": "Mood Observer",
+        "displayName": "PsyMem",
         "shortDescription": "Private mood and symptom reflection",
         "longDescription": "Keep user-directed local notes, inspect recorded patterns with QMD, and prepare private reports. No diagnosis or background capture.",
         "category": "Productivity"

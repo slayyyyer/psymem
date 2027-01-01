@@ -1,9 +1,9 @@
 ---
-name: mood-observer
+name: psymem
 description: Use for private, user-directed mood and symptom check-ins, insights, assessment preparation, psychology reference questions, local reports, or settings.
 ---
 
-# Mood Observer
+# PsyMem
 
 Support private introspection from information the user chooses to record. Follow the named action below. Read the corresponding reference files before handling sensitive journal content.
 
@@ -31,11 +31,12 @@ Before acting, read:
 
 1. Explain that QMD searches locally, while retrieved note text enters the current Codex or Claude conversation context and may be processed under that host's privacy settings. If the user picks a cloud-synced folder, their operating system may sync those files.
 2. Check whether the QMD CLI is available. If it is missing, tell the user it is an external prerequisite and provide the install instructions in the project README. Do not install it automatically.
-3. Use the dedicated named index mood-observer. If that named index already exists, inspect its collections and pause if anything unexpected is present. If the mood-observer-journal collection exists, inspect its configured path and require it to match the journal folder shown to the user. Never use or update the user's default QMD index.
-4. Show the platform-local settings folder, default vault folder, and exact `vault/journal/` folder that would be indexed. Let the user change the vault location.
-5. Preview the settings file and QMD collection setup. Explain that index refresh after each confirmed check-in is on by default and that semantic embedding may download local model files. Offer lexical-only search; ask the user to confirm before creating the folder, writing settings, or changing the named index.
-6. Index only the journal folder. Never add the home directory, project tree, or other collections.
-7. If the user declines QMD setup, continue with direct Markdown file reads when available and explain that semantic search is unavailable.
+3. If settings from the former Mood Observer name are present and PsyMem settings are not, inspect the legacy settings read-only. Show its vault path and ask whether to reuse it. Leave the old settings, journal files, and mood-observer QMD index untouched.
+4. Use the dedicated named index psymem. If that named index already exists, inspect its collections and pause if anything unexpected is present. If the psymem-journal collection exists, inspect its configured path and require it to match the journal folder shown to the user. Never use or update the user's default QMD index.
+5. Show the platform-local settings folder, default vault folder, and exact `vault/journal/` folder that would be indexed. Let the user change the vault location.
+6. Preview the settings file and QMD collection setup. Explain that index refresh after each confirmed check-in is on by default and that semantic embedding may download local model files. Offer lexical-only search; ask the user to confirm before creating the folder, writing settings, or changing the named index.
+7. Index only the journal folder. Never add the home directory, project tree, or other collections.
+8. If the user declines QMD setup, continue with direct Markdown file reads when available and explain that semantic search is unavailable.
 
 ### Check-in
 
@@ -45,7 +46,7 @@ Start only when the user asks for a check-in or clearly provides content for a j
 2. Use the user's configured rating scales and explain that ratings are personal observations, not clinical measures.
 3. Show the full proposed Markdown entry, including its date and path.
 4. Save only after the user confirms. If they decline, leave the journal unchanged.
-5. If refreshIndexAfterSave is on, check that the dedicated index contains only mood-observer-journal and that its configured path still matches the confirmed journal folder, then run the named-index update command. Run embed only when semanticSearch is enabled. If QMD fails, keep the saved note and explain that search may be stale. If another collection is present or the path differs, do not run index-wide maintenance.
+5. If refreshIndexAfterSave is on, check that the dedicated index contains only psymem-journal and that its configured path still matches the confirmed journal folder, then run the named-index update command. Run embed only when semanticSearch is enabled. If QMD fails, keep the saved note and explain that search may be stale. If another collection is present or the path differs, do not run index-wide maintenance.
 
 ### Insights
 
@@ -84,6 +85,8 @@ If the user provides formal assessment results, explain terms and summarize what
 
 Show the effective settings and explain them plainly. Allowed settings include the vault path, whether to refresh the dedicated QMD index after a confirmed check-in, whether to use semantic search or lexical-only search, optional tracking fields, and personal rating scale labels and ranges. Review mode may be set to on-request or off; conversation history may be included only after the user explicitly asks.
 
+If PsyMem settings do not exist but legacy Mood Observer settings do, offer to reuse their values after showing the old vault path. Copy settings only after confirmation; do not move or delete the old settings or journal.
+
 Automatic capture must remain off, save confirmation must remain on, and sharing must remain off in V1. Do not accept a setting that weakens these boundaries. Preview any change to settings and save only after the user confirms.
 
 ## QMD search
@@ -91,14 +94,14 @@ Automatic capture must remain off, save confirmation must remain on, and sharing
 Use lexical search when semanticSearch is lexical, or when the user asks for exact words and titles. Use QMD's hybrid query for conceptual recall only when semanticSearch is enabled. Always scope the search to the journal collection and retrieve full documents:
 
 ~~~text
-qmd --index mood-observer search "sleep energy work stress" -c mood-observer-journal -n 10
-qmd --index mood-observer get "journal/2027/2027-01-01.md" --full
+qmd --index psymem search "sleep energy work stress" -c psymem-journal -n 10
+qmd --index psymem get "journal/2027/2027-01-01.md" --full
 ~~~
 
 For a conceptual search, phrase the request to avoid causal assumptions:
 
 ~~~text
-qmd --index mood-observer query "Find days where sleep and mood were both recorded; do not infer causation." -c mood-observer-journal -n 10
+qmd --index psymem query "Find days where sleep and mood were both recorded; do not infer causation." -c psymem-journal -n 10
 ~~~
 
-When setting up the collection after the user confirms the path, prefix every QMD command with --index mood-observer. Use the collection name mood-observer-journal and add only the confirmed journal path. Before update or embed, inspect `qmd --index mood-observer collection show mood-observer-journal` and verify that its configured path resolves to the exact confirmed journal folder. The named index must contain no other collections before running index-wide update or embed. If the path cannot be verified, stop and ask the user to review the QMD collection configuration. Never claim an index has been updated unless the command succeeded. If semantic search or reranking fails, fall back to lexical search.
+When setting up the collection after the user confirms the path, prefix every QMD command with --index psymem. Use the collection name psymem-journal and add only the confirmed journal path. Before update or embed, inspect `qmd --index psymem collection show psymem-journal` and verify that its configured path resolves to the exact confirmed journal folder. The named index must contain no other collections before running index-wide update or embed. If the path cannot be verified, stop and ask the user to review the QMD collection configuration. Never claim an index has been updated unless the command succeeded. If semantic search or reranking fails, fall back to lexical search.

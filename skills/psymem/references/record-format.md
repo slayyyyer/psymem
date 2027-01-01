@@ -38,11 +38,19 @@ Preserve the user's own descriptions in the body. Do not add symptoms, triggers,
 
 Keep shared settings outside the plugin checkout so Codex and Claude Code can use the same values. Use the platform-local user-data location:
 
+- Windows: %LOCALAPPDATA%/PsyMem/settings.json
+- macOS: ~/Library/Application Support/PsyMem/settings.json
+- Linux: $XDG_DATA_HOME/psymem/settings.json, falling back to ~/.local/share/psymem/settings.json
+
+The default vault is a `vault/` subfolder beside `settings.json`. The QMD collection indexes only the vault's `journal/` subfolder; reports stay under `reports/` and are not indexed.
+
+For an upgrade from the former Mood Observer name, setup may inspect legacy settings read-only and offer to reuse their `vaultPath`. The legacy settings paths were:
+
 - Windows: %LOCALAPPDATA%/MoodObserver/settings.json
 - macOS: ~/Library/Application Support/MoodObserver/settings.json
 - Linux: $XDG_DATA_HOME/mood-observer/settings.json, falling back to ~/.local/share/mood-observer/settings.json
 
-The default vault is a `vault/` subfolder beside `settings.json`. The QMD collection indexes only the vault's `journal/` subfolder; reports stay under `reports/` and are not indexed.
+Keep the old settings file, journal, and QMD index in place; do not move or delete them automatically.
 
 Default settings:
 
@@ -56,7 +64,7 @@ Default settings:
   "automaticCapture": false,
   "confirmBeforeSave": true,
   "sharing": false,
-  "vaultPath": "platform-local MoodObserver/vault directory",
+  "vaultPath": "platform-local PsyMem/vault directory",
   "moodScale": {
     "minimum": -3,
     "maximum": 3

@@ -1,4 +1,4 @@
-# Mood Observer plugin design
+# PsyMem plugin design
 
 **Date:** 2027-01-01  
 **Status:** Implemented in V1  
@@ -47,9 +47,9 @@ Maintain a shared source for the Agent Skill, note template, reference notes, an
 - A Codex plugin with a portable plugin manifest and the shared skill files.
 - A Claude Code plugin with its plugin manifest and the same skill files.
 
-The packages expose equivalent actions: setup, check in, inspect insights, assess recorded observations, consult local psychology references, prepare a private report, and open settings. Host-specific command names may differ, but the shared skill defines the same inputs, save rules, and output format. The skill uses QMD's local CLI with a dedicated named index, mood-observer, so index and update commands do not operate on the user's default QMD index. It indexes only the user-selected journal folder; the bundled psychology reference notes are read directly from the plugin. Before index-wide maintenance, the skill verifies both the expected collection set and the configured journal path. The plugin does not install or duplicate a QMD MCP server. Where the host's marketplace supports it, installation defaults to enabled; users retain the host's normal ability to disable the plugin. Enabled means its on-request commands are available, not that it runs monitoring hooks.
+The packages expose equivalent actions: setup, check in, inspect insights, assess recorded observations, consult local psychology references, prepare a private report, and open settings. Host-specific command names may differ, but the shared skill defines the same inputs, save rules, and output format. The skill uses QMD's local CLI with a dedicated named index, psymem, so index and update commands do not operate on the user's default QMD index. It indexes only the user-selected journal folder; the bundled psychology reference notes are read directly from the plugin. Before index-wide maintenance, the skill verifies both the expected collection set and the configured journal path. The plugin does not install or duplicate a QMD MCP server. Where the host's marketplace supports it, installation defaults to enabled; users retain the host's normal ability to disable the plugin. Enabled means its on-request commands are available, not that it runs monitoring hooks.
 
-QMD is an external prerequisite. Setup gives the user the installation steps, checks that the QMD command is available, and explains how the selected journal folder will be indexed in the dedicated mood-observer index. The plugin must not silently add a QMD collection, create embeddings, or change host MCP settings or the user's default QMD index. Those changes happen only in the explicit setup workflow after the user has chosen the folder and seen what will be indexed. If the named index already exists with unexpected collections, pause and show them before changing it. If semantic search is unavailable, use QMD's lexical search and say so.
+QMD is an external prerequisite. Setup gives the user the installation steps, checks that the QMD command is available, and explains how the selected journal folder will be indexed in the dedicated psymem index. The plugin must not silently add a QMD collection, create embeddings, or change host MCP settings or the user's default QMD index. Those changes happen only in the explicit setup workflow after the user has chosen the folder and seen what will be indexed. If the named index already exists with unexpected collections, pause and show them before changing it. If semantic search is unavailable, use QMD's lexical search and say so.
 
 QMD is used to retrieve notes and reference documents. It is not treated as a complete time-series database: date-range reviews read all journal entries in the requested interval so that semantic ranking cannot omit days. A local helper may parse frontmatter and calculate counts or simple summaries deterministically.
 
@@ -57,7 +57,7 @@ QMD is used to retrieve notes and reference documents. It is not treated as a co
 
 The plugin is enabled by default at installation, and its commands are available without a separate opt-in. A shared settings file in the platform-local user-data directory keeps Codex and Claude Code behavior aligned. A settings action in either plugin shows and changes these values:
 
-- Journal folder: defaults to the platform-local MoodObserver directory outside the current code repository and can be changed during first setup.
+- Journal folder: defaults to the platform-local PsyMem directory outside the current code repository and can be changed during first setup.
 - Review mode: on-request by default. The plugin can search existing journal notes when the user invokes a review. Conversation history is included only when the user explicitly asks to use it.
 - Refresh the dedicated QMD index after a confirmed journal save: on by default after the user approves the index during setup; can be turned off in settings.
 - Automatic capture: off. No background observation, inferred daily entry, or unsolicited prompt is enabled.

@@ -1,11 +1,11 @@
 {
-  "name": "mood-observer-local",
+  "name": "psymem-local",
   "owner": {
-    "name": "Mood Observer project"
+    "name": "PsyMem project"
   },
   "plugins": [
     {
-      "name": "mood-observer",
+      "name": "psymem",
       "source": "./",
       "description": "Private, user-directed mood and symptom reflection with local QMD search."
     }

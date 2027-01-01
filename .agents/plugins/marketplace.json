@@ -1,11 +1,11 @@
 {
-  "name": "mood-observer-local",
+  "name": "psymem-local",
   "interface": {
-    "displayName": "Mood Observer"
+    "displayName": "PsyMem"
   },
   "plugins": [
     {
-      "name": "mood-observer",
+      "name": "psymem",
       "source": {
         "source": "local",
         "path": "./"
