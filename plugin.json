@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mood-observer",
+  "version": "0.1.0",
+  "description": "Private, user-directed mood and symptom reflection with local QMD search.",
+  "author": {
+    "name": "Mood Observer project"
+  },
+  "keywords": ["mood", "self-reflection", "psychology", "qmd"],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/mood-observer/SKILL.md",
+      "interface": {
+        "displayName": "Mood Observer",
+        "shortDescription": "Private mood and symptom reflection",
+        "longDescription": "Keep user-directed local notes, inspect recorded patterns with QMD, and prepare private reports. No diagnosis or background capture.",
+        "category": "Productivity"
+      }
+    }
+  }
+}

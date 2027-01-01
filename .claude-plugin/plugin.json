@@ -1,0 +1,9 @@
+{
+  "name": "mood-observer",
+  "version": "0.1.0",
+  "description": "Private, user-directed mood and symptom reflection with local QMD search.",
+  "author": {
+    "name": "Mood Observer"
+  },
+  "defaultEnabled": true
+}

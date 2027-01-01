@@ -1,0 +1,20 @@
+{
+  "name": "mood-observer-local",
+  "interface": {
+    "displayName": "Mood Observer"
+  },
+  "plugins": [
+    {
+      "name": "mood-observer",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "INSTALLED_BY_DEFAULT",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

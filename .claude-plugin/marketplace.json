@@ -1,0 +1,13 @@
+{
+  "name": "mood-observer-local",
+  "owner": {
+    "name": "Mood Observer project"
+  },
+  "plugins": [
+    {
+      "name": "mood-observer",
+      "source": "./",
+      "description": "Private, user-directed mood and symptom reflection with local QMD search."
+    }
+  ]
+}
